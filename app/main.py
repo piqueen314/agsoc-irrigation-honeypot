@@ -1,21 +1,34 @@
-from fastapi import FastAPI, HTTPException
-from fastapi import Request
-from app.logger import log_request
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 from app.device import device
+from app.logger import log_request
+from app.classifier import classify_request
+from app.dashboard import build_dashboard
+from app.dashboard import build_dashboard
 
 app = FastAPI(
     title="AgHoney",
     version="0.1.0",
+    description="Agricultural IoT Honeypot Framework",
 )
+
+templates = Jinja2Templates(directory="templates")
 
 @app.middleware("http")
 async def request_logger(request: Request, call_next):
-
     response = await call_next(request)
+
+    event, classification = classify_request(
+        request.method,
+        request.url.path,
+    )
 
     log_request(
         {
+            "event": event,
+            "classification": classification,
             "client_ip": request.client.host if request.client else "unknown",
             "method": request.method,
             "path": request.url.path,
@@ -29,16 +42,14 @@ async def request_logger(request: Request, call_next):
 
 @app.get("/")
 async def root():
-
     return {
         "project": "AgHoney",
-        "status": "online"
+        "status": "online",
     }
 
 
 @app.get("/rpc/System.GetStatus")
 async def system_status():
-
     device.tick()
 
     return {
@@ -58,17 +69,41 @@ async def system_status():
             for z in device.zones
         ],
     }
-from fastapi import HTTPException
 
+@app.get("/dashboard", response_class=HTMLResponse)
+async def dashboard(request: Request):
+
+    stats = build_dashboard()
+
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={
+            "stats": stats,
+            "device": device,
+        },
+    )
 @app.post("/rpc/Zone/{zone_id}/start")
 async def start_zone(zone_id: int):
-
     for zone in device.zones:
         if zone.id == zone_id:
             zone.active = True
             return {
                 "success": True,
-                "zone": zone_id
+                "zone": zone_id,
+            }
+
+    raise HTTPException(status_code=404, detail="Zone not found")
+
+
+@app.post("/rpc/Zone/{zone_id}/stop")
+async def stop_zone(zone_id: int):
+    for zone in device.zones:
+        if zone.id == zone_id:
+            zone.active = False
+            return {
+                "success": True,
+                "zone": zone_id,
             }
 
     raise HTTPException(status_code=404, detail="Zone not found")

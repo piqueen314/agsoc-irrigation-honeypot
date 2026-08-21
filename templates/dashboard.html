@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgHoney Dashboard</title>
+
+    <meta http-equiv="refresh" content="2">
+
+    <style>
+
+        body {
+            background: #111827;
+            color: #e5e7eb;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            color: #22c55e;
+        }
+
+        .card {
+            background: #1f2937;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            padding: 8px;
+            border-bottom: 1px solid #374151;
+            text-align: left;
+        }
+
+        .online {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>🌱 AgHoney Dashboard</h1>
+
+<div class="card">
+
+<h2>Device Status</h2>
+
+<p class="online">● Online</p>
+
+<table>
+
+<tr>
+    <th>Temperature</th>
+    <td>{{ device.temperature | round(2) }} °C</td>
+</tr>
+
+<tr>
+    <th>Soil Moisture</th>
+    <td>{{ device.soil_moisture | round(2) }} %</td>
+</tr>
+
+<tr>
+    <th>Rainfall</th>
+    <td>{{ device.rainfall }} mm</td>
+</tr>
+
+<tr>
+    <th>Firmware</th>
+    <td>{{ device.firmware }}</td>
+</tr>
+
+<tr>
+    <th>Uptime</th>
+    <td>{{ device.uptime }} s</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Request Statistics</h2>
+
+<p>Total Requests:
+<strong>{{ stats.total_requests }}</strong></p>
+
+<h3>Classifications</h3>
+
+<ul>
+
+{% for key, value in stats.classifications.items() %}
+<li>{{ key }} : {{ value }}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Top Endpoints</h2>
+
+<table>
+
+<tr>
+
+<th>Endpoint</th>
+<th>Count</th>
+
+</tr>
+
+{% for path, count in stats.top_paths.items() %}
+
+<tr>
+
+<td>{{ path }}</td>
+<td>{{ count }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Top IP Addresses</h2>
+
+<table>
+
+<tr>
+
+<th>IP</th>
+<th>Requests</th>
+
+</tr>
+
+{% for ip, count in stats.top_ips.items() %}
+
+<tr>
+
+<td>{{ ip }}</td>
+<td>{{ count }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
