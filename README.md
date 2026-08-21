@@ -41,3 +41,12 @@ to interact with the API.
 ## Project Status
 
 🚧 Early development
+## Architecture
+
+```mermaid
+flowchart LR
+    Client --> FastAPI
+    FastAPI --> Device["Irrigation Controller Emulator"]
+    Device --> State["Simulation State"]
+    State --> Logs["JSON Logs"]
+```
