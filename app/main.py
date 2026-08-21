@@ -1,4 +1,6 @@
 from fastapi import FastAPI, HTTPException
+from fastapi import Request
+from app.logger import log_request
 
 from app.device import device
 
@@ -6,6 +8,24 @@ app = FastAPI(
     title="AgHoney",
     version="0.1.0",
 )
+
+@app.middleware("http")
+async def request_logger(request: Request, call_next):
+
+    response = await call_next(request)
+
+    log_request(
+        {
+            "client_ip": request.client.host if request.client else "unknown",
+            "method": request.method,
+            "path": request.url.path,
+            "status_code": response.status_code,
+            "user_agent": request.headers.get("user-agent"),
+        }
+    )
+
+    return response
+
 
 @app.get("/")
 async def root():
