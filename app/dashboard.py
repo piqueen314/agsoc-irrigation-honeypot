@@ -1,3 +1,4 @@
+from asyncio import events
 from pathlib import Path
 import json
 from collections import Counter
@@ -26,7 +27,12 @@ def build_dashboard():
                 continue
 
             entry = json.loads(line)
-
+            if entry.get("event") in [
+                "dashboard_view",
+                "documentation",
+                "api_schema",
+            ]:
+                continue
             stats["total_requests"] += 1
 
             stats["events"][entry.get("event", "unknown")] += 1
@@ -56,6 +62,12 @@ def recent_events(limit: int = 20):
             if not line:
                 continue
 
-            events.append(json.loads(line))
+            entry = json.loads(line)
+            if entry.get("event") not in [
+                "dashboard_view",
+                "documentation",
+                "api_schema",
+            ]:
+                events.append(entry)
 
     return list(reversed(events[-limit:]))

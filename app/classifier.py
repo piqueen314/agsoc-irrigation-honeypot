@@ -25,6 +25,21 @@ def classify_request(method: str, path: str) -> tuple[str, Classification]:
     if path == "/openapi.json":
         return "api_schema", "normal"
 
+    # Device identity
+    if path == "/shelly":
+        return "device_identity", "normal"
+
+    # Shelly RPC
+    if path == "/rpc/Shelly.GetDeviceInfo":
+        return "device_info", "normal"
+
+    # XT1 Object RPC
+    if path == "/rpc/Object.Set":
+        return "object_set", "normal"
+
+    if path == "/rpc/Object.GetStatus":
+        return "object_status", "normal"
+
     # Device status
     if path == "/rpc/System.GetStatus":
         return "status_request", "normal"
@@ -35,6 +50,10 @@ def classify_request(method: str, path: str) -> tuple[str, Classification]:
 
     if path.startswith("/rpc/Zone/") and path.endswith("/stop"):
         return "zone_stop", "normal"
+
+    # Browser asset
+    if path == "/favicon.ico":
+        return "browser_asset", "normal"
 
     # Common recon requests
     recon_paths = {
