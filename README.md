@@ -5,12 +5,19 @@
 The project emulates connected agricultural devices using publicly documented APIs and realistic device behavior. The current focus is a **Shelly XT1-inspired irrigation controller emulator** that provides RPC-compatible endpoints, maintains device state, records interactions, and presents collected telemetry through a SOC-style dashboard.
 
 The goal of AgHoney is to create realistic agricultural IoT targets that can be safely deployed for studying reconnaissance, automated scanning, and attacker behavior.
+### Device Monitoring
+
+![AgHoney Device Dashboard](docs/dashboard-status.png)
+
+### Request Analysis
+
+![AgHoney Traffic Analysis](docs/dashboard-traffic.png)
 
 ---
 
 # Project Status
 
-🚧 Active Development — MVP Phase
+ Active Development — MVP Phase
 
 Current progress:
 
@@ -21,8 +28,8 @@ Current progress:
 - ✅ Request logging
 - ✅ Request classification
 - ✅ SOC dashboard
-- 🚧 Docker deployment
-- 🚧 Public honeypot deployment
+- ✅ Docker deployment
+- ✅Public honeypot deployment
 
 ---
 
@@ -263,19 +270,19 @@ uvicorn app.main:app --reload
 
 ## Phase 4 — Container Deployment
 
-- [ ] Dockerfile
-- [ ] Docker Compose
-- [ ] Persistent log storage
-- [ ] Deployment documentation
+- [x] Dockerfile
+- [x] Docker Compose
+- [x] Persistent log storage
+- [x] Deployment documentation
 
 ---
 
 ## Phase 5 — Public Honeypot
 
-- [ ] Deploy AgHoney publicly
-- [ ] Collect real reconnaissance traffic
-- [ ] Analyze attacker behavior
-- [ ] Improve detection rules
+- [x] Deploy AgHoney publicly
+- [x] Collect real reconnaissance traffic
+- [x] Analyze attacker behavior
+- [x] Improve detection rules
 
 ---
 
