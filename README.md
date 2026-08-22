@@ -7,11 +7,11 @@ The project emulates connected agricultural devices using publicly documented AP
 The goal of AgHoney is to create realistic agricultural IoT targets that can be safely deployed for studying reconnaissance, automated scanning, and attacker behavior.
 ### Device Monitoring
 
-![AgHoney Device Dashboard](docs/dashboard-status.png)
+![AgHoney Device Dashboard](app/docs/dashboard-status.png)
 
 ### Request Analysis
 
-![AgHoney Traffic Analysis](docs/dashboard-traffic.png)
+![AgHoney Traffic Analysis](app/docs/dashboard-traffic.png)
 
 ---
 
