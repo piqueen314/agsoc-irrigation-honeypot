@@ -1,7 +1,10 @@
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from fastapi import Body
 
+
+from app.rpc.object import set_object, get_object_status
 from app.device import device
 from app.logger import log_request
 from app.classifier import classify_request
@@ -72,6 +75,21 @@ async def system_status():
         ],
     }
 
+@app.post("/rpc/Object.Set")
+async def object_set(
+    id: int = Body(...),
+    value: dict = Body(...)
+):
+    return set_object(
+        object_id=id,
+        value=value,
+    )
+
+
+@app.get("/rpc/Object.GetStatus")
+async def object_get_status(id: int):
+    return get_object_status(id)
+
 @app.get("/dashboard", response_class=HTMLResponse)
 async def dashboard(request: Request):
 
@@ -122,3 +140,18 @@ async def stop_zone(zone_id: int):
             }
 
     raise HTTPException(status_code=404, detail="Zone not found")
+
+@app.post("/rpc/Object.Set")
+async def object_set(
+    id: int = Body(...),
+    value: dict = Body(...)
+):
+    return set_object(
+        object_id=id,
+        value=value,
+    )
+
+
+@app.get("/rpc/Object.GetStatus")
+async def object_get_status(id: int):
+    return get_object_status(id)
