@@ -30,6 +30,25 @@ class DeviceState:
             IrrigationZone(4),
         ]
     )
+    device_id: str = "aghoney-84fce6368be0"
+
+    mac: str = "84FCE6368BE0"
+
+    model: str = "S3XT-0S"
+
+    generation: int = 3
+
+    firmware_id: str = "20260821-001"
+
+    version: str = "0.3.0"
+
+    application: str = "XT1"
+
+    authentication_enabled: bool = False
+
+    authentication_domain: str | None = None
+
+    discoverable: bool = True
 
     @property
     def uptime(self):

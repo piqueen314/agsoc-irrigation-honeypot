@@ -41,3 +41,21 @@ def build_dashboard():
         "top_paths": dict(stats["paths"].most_common(10)),
         "top_ips": dict(stats["ips"].most_common(10)),
     }
+
+def recent_events(limit: int = 20):
+
+    events = []
+
+    if not LOG_FILE.exists():
+        return events
+
+    with LOG_FILE.open() as f:
+        for line in f:
+            line = line.strip()
+
+            if not line:
+                continue
+
+            events.append(json.loads(line))
+
+    return list(reversed(events[-limit:]))

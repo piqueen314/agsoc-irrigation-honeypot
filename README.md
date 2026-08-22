@@ -38,15 +38,18 @@ http://127.0.0.1:8000/docs
 
 to interact with the API.
 
-## Project Status
-
-🚧 Early development
 ## Architecture
-
 ```mermaid
 flowchart LR
-    Client --> FastAPI
-    FastAPI --> Device["Irrigation Controller Emulator"]
+
+    Client["Client / Internet"] --> API["FastAPI API"]
+
+    API --> Device["Device Emulator"]
     Device --> State["Simulation State"]
-    State --> Logs["JSON Logs"]
+
+    API --> Logger["Request Logger"]
+    Logger --> Classifier["Request Classifier"]
+    Classifier --> Logs["JSONL Logs"]
+
+    Logs --> Dashboard["SOC Dashboard"]
 ```

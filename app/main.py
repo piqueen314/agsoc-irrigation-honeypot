@@ -7,6 +7,8 @@ from app.logger import log_request
 from app.classifier import classify_request
 from app.dashboard import build_dashboard
 from app.dashboard import build_dashboard
+from app.dashboard import build_dashboard, recent_events
+from app.rpc.shelly import get_device_info
 
 app = FastAPI(
     title="AgHoney",
@@ -74,6 +76,7 @@ async def system_status():
 async def dashboard(request: Request):
 
     stats = build_dashboard()
+    events = recent_events()
 
     return templates.TemplateResponse(
         request=request,
@@ -81,8 +84,20 @@ async def dashboard(request: Request):
         context={
             "stats": stats,
             "device": device,
+            "events": events,
         },
     )
+
+@app.get("/shelly")
+async def shelly():
+
+    return get_device_info()
+
+@app.get("/rpc/Shelly.GetDeviceInfo")
+async def shelly_device_info():
+
+    return get_device_info()
+
 @app.post("/rpc/Zone/{zone_id}/start")
 async def start_zone(zone_id: int):
     for zone in device.zones:
