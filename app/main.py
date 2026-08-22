@@ -45,7 +45,10 @@ async def request_logger(request: Request, call_next):
     return response
 
 
-@app.get("/")
+@app.get(
+        "/", 
+        tags=["AgHoney"]
+        )
 async def root():
     return {
         "project": "AgHoney",
@@ -53,7 +56,10 @@ async def root():
     }
 
 
-@app.get("/rpc/System.GetStatus")
+@app.get(
+        "/rpc/System.GetStatus",
+        tags=["Shelly RPC"]
+        )
 async def system_status():
     device.tick()
 
@@ -75,7 +81,10 @@ async def system_status():
         ],
     }
 
-@app.post("/rpc/Object.Set")
+@app.post(
+        "/rpc/Object.Set",
+        tags=["Shelly RPC"]
+        )
 async def object_set(
     id: int = Body(...),
     value: dict = Body(...)
@@ -86,11 +95,18 @@ async def object_set(
     )
 
 
-@app.get("/rpc/Object.GetStatus")
+@app.get(
+        "/rpc/Object.GetStatus",
+        tags=["Shelly RPC"]
+        )
 async def object_get_status(id: int):
     return get_object_status(id)
 
-@app.get("/dashboard", response_class=HTMLResponse)
+@app.get(
+        "/dashboard", 
+        response_class=HTMLResponse,
+        tags=["AgHoney Dashboard"]
+        )
 async def dashboard(request: Request):
 
     stats = build_dashboard()
@@ -106,17 +122,26 @@ async def dashboard(request: Request):
         },
     )
 
-@app.get("/shelly")
+@app.get(
+        "/shelly",
+        tags=["Shelly RPC"]
+        )
 async def shelly():
 
     return get_device_info()
 
-@app.get("/rpc/Shelly.GetDeviceInfo")
+@app.get(
+        "/rpc/Shelly.GetDeviceInfo",
+        tags=["Shelly RPC"]
+        )
 async def shelly_device_info():
 
     return get_device_info()
 
-@app.post("/rpc/Zone/{zone_id}/start")
+@app.post(
+        "/rpc/Zone/{zone_id}/start",
+        tags=["AgHoney Simulation"]
+        )
 async def start_zone(zone_id: int):
     for zone in device.zones:
         if zone.id == zone_id:
@@ -129,7 +154,10 @@ async def start_zone(zone_id: int):
     raise HTTPException(status_code=404, detail="Zone not found")
 
 
-@app.post("/rpc/Zone/{zone_id}/stop")
+@app.post(
+        "/rpc/Zone/{zone_id}/stop",
+        tags=["AgHoney Simulation"]
+        )
 async def stop_zone(zone_id: int):
     for zone in device.zones:
         if zone.id == zone_id:
@@ -141,7 +169,10 @@ async def stop_zone(zone_id: int):
 
     raise HTTPException(status_code=404, detail="Zone not found")
 
-@app.post("/rpc/Object.Set")
+@app.post(
+        "/rpc/Object.Set",
+        tags=["Shelly RPC"]
+        )
 async def object_set(
     id: int = Body(...),
     value: dict = Body(...)
@@ -152,6 +183,9 @@ async def object_set(
     )
 
 
-@app.get("/rpc/Object.GetStatus")
+@app.get(
+        "/rpc/Object.GetStatus",
+        tags=["Shelly RPC"]
+        )
 async def object_get_status(id: int):
     return get_object_status(id)
